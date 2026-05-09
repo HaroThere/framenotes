@@ -45,7 +45,9 @@ export async function POST(req: NextRequest) {
       .select("id, timestamp_seconds, comment_text, created_at")
       .single();
 
-    if (error) throw error;
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
     return NextResponse.json({ comment });
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Server error";

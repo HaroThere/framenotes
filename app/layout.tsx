@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "FrameNotes",
-  description: "Timestamped video feedback. No accounts required.",
+  description: "Send. Review. Revise. Free, simple video feedback for editors and clients.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

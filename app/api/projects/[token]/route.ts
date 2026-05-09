@@ -27,7 +27,8 @@ export async function GET(
     .from("comments")
     .select("id, timestamp_seconds, comment_text, created_at")
     .eq("project_id", project.id)
-    .order("timestamp_seconds", { ascending: true });
+    .order("timestamp_seconds", { ascending: true, nullsFirst: true })
+    .order("created_at", { ascending: true });
 
   // Strip dashboard_token for client role
   const safe =

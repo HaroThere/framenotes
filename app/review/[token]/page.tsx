@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import VideoPlayer from "@/components/VideoPlayer";
 import CommentList from "@/components/CommentList";
 import CommentForm from "@/components/CommentForm";
+import SiteHeader from "@/components/SiteHeader";
 
 type Project = {
   id: string;
@@ -21,6 +22,16 @@ type Comment = {
   comment_text: string;
   created_at: string;
 };
+
+function sortComments(list: Comment[]): Comment[] {
+  return [...list].sort((a, b) => {
+    if (a.timestamp_seconds === null && b.timestamp_seconds === null)
+      return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    if (a.timestamp_seconds === null) return -1;
+    if (b.timestamp_seconds === null) return 1;
+    return a.timestamp_seconds - b.timestamp_seconds;
+  });
+}
 
 function WelcomeBanner({ onDismiss }: { onDismiss: () => void }) {
   return (
@@ -71,7 +82,7 @@ export default function ReviewPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Not found");
       setProject(data.project);
-      setComments(data.comments);
+      setComments(sortComments(data.comments));
       setSubmitted(data.project.status !== "active");
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Failed to load");
@@ -95,13 +106,7 @@ export default function ReviewPage() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Failed");
-    setComments((prev) =>
-      [...prev, data.comment].sort((a, b) => {
-        if (a.timestamp_seconds === null) return 1;
-        if (b.timestamp_seconds === null) return -1;
-        return a.timestamp_seconds - b.timestamp_seconds;
-      })
-    );
+    setComments((prev) => sortComments([...prev, data.comment]));
   }
 
   async function submitRevisions() {
@@ -144,6 +149,7 @@ export default function ReviewPage() {
   if (submitted) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
+        <SiteHeader />
         <div className="text-center max-w-md">
           <div className="text-4xl mb-4 text-[#6b8caf]">✓</div>
           <h1 className="font-serif text-3xl font-normal tracking-tight text-[#f5f5f5] mb-2">
@@ -163,8 +169,9 @@ export default function ReviewPage() {
 
   return (
     <main className="min-h-screen flex flex-col lg:flex-row bg-[#121212]">
+      <SiteHeader />
       {/* Video pane */}
-      <div className="lg:w-[68%] w-full p-4 lg:p-8">
+      <div className="lg:w-[68%] w-full px-4 pt-16 pb-4 lg:px-8 lg:pb-8">
         <div className="mb-5">
           <h1 className="font-serif text-2xl font-normal tracking-tight text-[#f5f5f5]">
             {project.title}

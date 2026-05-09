@@ -216,10 +216,6 @@ export default function Home() {
     >
       <div className="w-full flex-1 flex flex-col items-center justify-center">
         <div className="w-full max-w-xs text-center flex flex-col items-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#6e6e6e] mb-6">
-          Timestamped Feedback
-        </p>
-
         <h1
           className="font-serif text-7xl md:text-8xl font-normal tracking-tight text-[#f5f5f5] mb-4"
           style={{
@@ -230,8 +226,8 @@ export default function Home() {
           FrameNotes
         </h1>
 
-        <p className="text-sm tracking-wide text-[#a8a8a8] mb-12">
-          No accounts required.
+        <p className="text-sm tracking-[0.05em] text-[#a8a8a8] mb-12">
+          Send. Review. Revise.
         </p>
 
         {!showClient ? (

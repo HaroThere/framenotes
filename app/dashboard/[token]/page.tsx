@@ -25,6 +25,16 @@ type Comment = {
   created_at: string;
 };
 
+function sortComments(list: Comment[]): Comment[] {
+  return [...list].sort((a, b) => {
+    if (a.timestamp_seconds === null && b.timestamp_seconds === null)
+      return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    if (a.timestamp_seconds === null) return -1;
+    if (b.timestamp_seconds === null) return 1;
+    return a.timestamp_seconds - b.timestamp_seconds;
+  });
+}
+
 export default function DashboardPage() {
   const params = useParams<{ token: string }>();
   const router = useRouter();
@@ -41,7 +51,7 @@ export default function DashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Not found");
       setProject(data.project);
-      setComments(data.comments);
+      setComments(sortComments(data.comments));
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Failed to load");
     } finally {
